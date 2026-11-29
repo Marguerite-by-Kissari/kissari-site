@@ -61,17 +61,7 @@ def check(build):
     tree = ET.parse(build / 'sitemap.xml')
     locations = [n.text for n in tree.findall('.//{*}loc')]
     assert locations, 'Empty sitemap'
-    # One explicitly scoped, fictional acceptance page must not be discoverable
-    # through the sitemap or links on the rest of the site.
-    qa_url = '/recette-atelier-3b8e6eba02c1edcee9cb/'
-    expected = {ORIGIN + url for url in pages if url != qa_url}
-    assert set(locations) == expected, 'Sitemap differs from public pages'
-    if qa_url in pages:
-        qa_text = (build / qa_url.strip('/') / 'index.html').read_text()
-        assert re.search(r'<meta\s+name="robots"\s+content="noindex, nofollow, noarchive"', qa_text), 'QA page must be noindex'
-        for url, page in pages.items():
-            if url != qa_url:
-                assert all(urlsplit(urljoin(ORIGIN + url, link)).path != qa_url for link in page.links), 'QA page linked from site'
+    assert set(locations) == {ORIGIN + url for url in pages}, 'Sitemap differs from public pages'
     assert 'Sitemap: https://kissari.com/sitemap.xml' in (build / 'robots.txt').read_text()
     assert re.fullmatch(r'[0-9a-f]{40}', json.loads((build / 'deployment.json').read_text())['source_commit'])
     for error in sorted(set(errors)):
