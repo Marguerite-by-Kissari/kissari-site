@@ -16,7 +16,9 @@ def build(label,cfg,flags=()):
 out=build('normal',config)
 assert (out/'blog/catalogue-editorial.json').is_file(),'M15: catalogue public non généré'
 cat=json.loads((out/'blog/catalogue-editorial.json').read_text())
-assert len(cat['articles'])==5
+normal_paths=[a['path'] for a in cat['articles']]
+assert len(normal_paths)==len(set(normal_paths)), 'M15: chemins du catalogue dupliqués'
+assert set(config['article_paths']).issubset(set(normal_paths)), 'M15: articles sélectionnés absents du catalogue'
 html=(out/'blog/index.html').read_text()
 assert 'id="editorial-title"' in html and 'Zoom sur le marketing learning' in html
 section=html.split('id="editorial-title"',1)[1].split('</section>',1)[0]
@@ -34,6 +36,7 @@ for slug,extra in [('qa-draft','draft: true'),('qa-future','publishDate: "2099-0
     (site/f'content/blog/{slug}.md').write_text(f'---\ntitle: {slug}\nslug: {slug}\ncategories: [outils]\nimage: images/blog/photo-femme.png\n{extra}\n---\n\nFixture privée de contrôle.\n')
 out=build('preview',config,['--buildDrafts','--buildFuture'])
 cat=json.loads((out/'blog/catalogue-editorial.json').read_text())
-assert len(cat['articles'])==5 and all('qa-' not in a['path'] for a in cat['articles'])
+preview_paths=[a['path'] for a in cat['articles']]
+assert len(preview_paths)==len(set(preview_paths)) and set(preview_paths)==set(normal_paths), 'M15: un brouillon ou une future publication fuit dans le catalogue'
 print('PASS catalogue excludes draft/future even in a preview build')
 print('QA artifacts:',work)
