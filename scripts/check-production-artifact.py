@@ -13,9 +13,12 @@ class Page(HTMLParser):
     def __init__(self, text):
         super().__init__()
         self.links, self.canonicals, self.ids = [], [], set()
+        self.noindex = False
         self.feed(text)
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if tag == 'meta' and a.get('name', '').lower() == 'robots':
+            self.noindex = 'noindex' in {v.strip().lower() for v in a.get('content', '').split(',')}
         if a.get('id'):
             self.ids.add(a['id'])
         if tag == 'link' and a.get('rel') == 'canonical':
@@ -61,7 +64,14 @@ def check(build):
     tree = ET.parse(build / 'sitemap.xml')
     locations = [n.text for n in tree.findall('.//{*}loc')]
     assert locations, 'Empty sitemap'
-    assert set(locations) == {ORIGIN + url for url in pages}, 'Sitemap differs from public pages'
+    noindex_pages = {url for url, page in pages.items() if page.noindex}
+    assert all(url.startswith('/blog/') for url in noindex_pages), 'Unexpected noindex page outside blog'
+    for source, page in pages.items():
+        for link in page.links:
+            target = urlsplit(urljoin(ORIGIN + source, link))
+            if target.netloc == 'kissari.com' and target.path in noindex_pages and target.path != source:
+                errors.append(f'{source}: links to non-indexed page {target.path}')
+    assert set(locations) == {ORIGIN + url for url in pages if url not in noindex_pages}, 'Sitemap differs from public pages'
     assert 'Sitemap: https://kissari.com/sitemap.xml' in (build / 'robots.txt').read_text()
     assert re.fullmatch(r'[0-9a-f]{40}', json.loads((build / 'deployment.json').read_text())['source_commit'])
     for error in sorted(set(errors)):

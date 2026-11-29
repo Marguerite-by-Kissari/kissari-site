@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ .Title }} — KISSARI</title>
   <meta name="description" content="{{ .Description }}">
+  {{ if .Params.unlisted }}<meta name="robots" content="noindex, nofollow">{{ end }}
   <link rel="icon" href="{{ "favicons/favicon.ico" | relURL }}?v=20261015-3" sizes="any">
   <link rel="stylesheet" href="{{ "css/site.css" | relURL }}?v={{ readFile "static/css/site.css" | sha256 }}">
   <script src="{{ "js/article-notes.js" | relURL }}?v={{ readFile "static/js/article-notes.js" | sha256 }}" defer></script>

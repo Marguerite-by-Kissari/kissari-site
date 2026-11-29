@@ -39,4 +39,5 @@ cat=json.loads((out/'blog/catalogue-editorial.json').read_text())
 preview_paths=[a['path'] for a in cat['articles']]
 assert len(preview_paths)==len(set(preview_paths)) and set(preview_paths)==set(normal_paths), 'M15: un brouillon ou une future publication fuit dans le catalogue'
 print('PASS catalogue excludes draft/future even in a preview build')
+subprocess.run(['python3',str(root/'scripts/test-unlisted-build.py')],check=True)
 print('QA artifacts:',work)
