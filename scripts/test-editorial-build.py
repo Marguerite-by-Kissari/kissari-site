@@ -4,7 +4,7 @@ import json,shutil,subprocess,tempfile
 root=Path(__file__).resolve().parents[1]
 work=Path(tempfile.mkdtemp(prefix='m15-build-test-',dir=Path.home()/'.hermes/cache/scratch'))
 site=work/'site';site.mkdir()
-for folder in ['content','layouts','static','data']:shutil.copytree(root/folder,site/folder)
+for folder in ['content','layouts','static','data','assets']:shutil.copytree(root/folder,site/folder)
 shutil.copy2(root/'hugo.toml',site/'hugo.toml')
 config=json.loads((site/'data/blog_editorial.json').read_text())
 def build(label,cfg,flags=()):
@@ -39,5 +39,10 @@ cat=json.loads((out/'blog/catalogue-editorial.json').read_text())
 preview_paths=[a['path'] for a in cat['articles']]
 assert len(preview_paths)==len(set(preview_paths)) and set(preview_paths)==set(normal_paths), 'M15: un brouillon ou une future publication fuit dans le catalogue'
 print('PASS catalogue excludes draft/future even in a preview build')
+(site/'content/blog/qa-vimeo.md').write_text('---\ntitle: "Vidéo fictive"\nslug: qa-vimeo\ncategories: [outils]\ndate: "2020-01-01"\ndraft: true\n---\n\n{{< atelier-vimeo id="12345678" title="Vidéo fictive" >}}\n')
+out=build('vimeo-fixture',config,['--buildDrafts'])
+page=(out/'blog/qa-vimeo/index.html').read_text()
+assert 'player.vimeo.com/video/12345678' in page and 'autoplay=0' in page and 'vimeo-sr-only' in page and '148px' in page, 'Vimeo shortcode or styles missing'
+print('PASS fixture Vimeo explicite et feuille de style')
 subprocess.run(['python3',str(root/'scripts/test-unlisted-build.py')],check=True)
 print('QA artifacts:',work)

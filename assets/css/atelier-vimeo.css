@@ -1,0 +1,59 @@
+/* KISSARI — vidéo dans le flux, sans panneau ni titre visuel.
+   Référence : bloc article de 1120 px, retraits gauche 148px / droite 74px.
+   Les cqw reproduisent ces retraits proportionnellement dans l’aperçu réduit.
+   Le lecteur reste 16/9 ; le fond rose éventuel appartient à la vidéo, pas au bloc. */
+.article-content,
+.preview-body { container-type: inline-size; }
+.preview-body { background: #F8F8F5; }
+.article-content .atelier-vimeo,
+.preview-body .preview-vimeo {
+  margin-block: 36px;
+  margin-left: min(148px, 13.2142857143cqw);
+  margin-right: min(74px, 6.6071428571cqw);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: #F8F8F5;
+}
+.atelier-vimeo > button,
+.preview-vimeo > button {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin: 0;
+  padding: 16px;
+  border: 0;
+  border-radius: 0;
+  background: #000001;
+  color: #F8F8F5;
+  font: inherit;
+  cursor: pointer;
+}
+.atelier-vimeo > button:focus-visible,
+.preview-vimeo > button:focus-visible { outline: 3px solid #1765a8; outline-offset: 4px; }
+.atelier-vimeo > iframe,
+.preview-vimeo > iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+}
+/* Masquer le titre à l’écran sans le retirer de l’arbre d’accessibilité. */
+.vimeo-sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+/* Sur téléphone, le bloc article possède déjà ses gouttières : ne pas les doubler.
+   L’aperçu de l’atelier reste proportionnel à son propre canevas, quelle que soit
+   la largeur de la fenêtre de l’application. */
+@media (max-width: 700px) {
+  .article-content .atelier-vimeo { margin-inline: 0; }
+}

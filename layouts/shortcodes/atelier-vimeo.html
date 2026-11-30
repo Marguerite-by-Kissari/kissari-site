@@ -1,0 +1,14 @@
+{{- $id := .Get "id" -}}
+{{- $hash := .Get "hash" | default "" -}}
+{{- if not (findRE `^[1-9][0-9]{0,11}$` $id) -}}{{- errorf "Invalid Vimeo ID: %s" .Position -}}{{- end -}}
+{{- if and $hash (not (findRE `^[A-Za-z0-9]{6,64}$` $hash)) -}}{{- errorf "Invalid Vimeo sharing key: %s" .Position -}}{{- end -}}
+{{- $url := printf "https://player.vimeo.com/video/%s?dnt=1" $id -}}
+{{- with $hash -}}{{- $url = printf "https://player.vimeo.com/video/%s?h=%s&dnt=1" $id . -}}{{- end -}}
+{{- if not (.Page.Store.Get "atelier-vimeo-style") -}}
+{{- .Page.Store.Set "atelier-vimeo-style" true -}}
+{{- with resources.Get "css/atelier-vimeo.css" -}}<style>{{ .Content | safeCSS }}</style>{{- else -}}{{- errorf "Missing shared Vimeo stylesheet" -}}{{- end -}}
+{{- end -}}
+<figure class="atelier-vimeo">
+<iframe src="{{ $url }}&amp;autoplay=0&amp;title=0&amp;byline=0&amp;portrait=0" title="{{ .Get "title" }}" allow="fullscreen; picture-in-picture" allowfullscreen referrerpolicy="no-referrer"></iframe>
+<figcaption class="vimeo-sr-only">{{ .Get "title" }}</figcaption>
+</figure>

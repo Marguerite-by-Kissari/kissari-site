@@ -7,7 +7,7 @@ class UnlistedBuildTest(unittest.TestCase):
  def test_unlisted_page_excluded_from_catalogue_and_sitemap(self):
   with tempfile.TemporaryDirectory(dir=os.environ.get('TMPDIR')) as d:
    root=Path(d);site=root/'site';site.mkdir()
-   for name in ('content','layouts','static','data'):shutil.copytree(ROOT/name,site/name)
+   for name in ('content','layouts','static','data','assets'):shutil.copytree(ROOT/name,site/name)
    shutil.copy2(ROOT/'hugo.toml',site/'hugo.toml')
    folder=site/'content/blog/qa-non-referencee';folder.mkdir()
    (folder/'index.md').write_text('---\ntitle: "Fiction non referencee"\nslug: "qa-non-referencee"\ndate: "2020-01-01"\npublishDate: "2020-01-01T12:00:00+01:00"\ncategories: [actus]\nimage: "cover.png"\ndraft: false\nunlisted: true\n_build:\n  list: never\n  render: always\n---\n\nFiction.\n')
