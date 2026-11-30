@@ -18,6 +18,7 @@
           {{ $pageCategory = . }}
         {{ end }}
         {{ $color := $pageCategory.color }}
+        {{ if eq $categoryID "interviews" }}{{ $color = "interviews" }}{{ end }}
         {{ $label := $pageCategory.label }}
         <article class="article-card article-card--{{ $color }}">
           <figure class="article-card__image">

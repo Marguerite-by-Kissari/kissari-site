@@ -1205,6 +1205,10 @@ body {
 .article-card--yellow .article-card__image {
   background: var(--yellow);
 }
+/* Les vignettes Interviews reprennent le vert du bandeau de leur article. */
+.article-card--interviews .article-card__image {
+  background: #d8de92;
+}
 .article-card--pink .article-card__image {
   background: var(--pink);
 }
