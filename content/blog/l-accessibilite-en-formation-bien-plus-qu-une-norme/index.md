@@ -35,8 +35,7 @@ Quand un contenu est **accessible**, les **bénéfices dépassent** largement **
 
 
 - **Depuis le 28 juin 2025**, la loi European Accessibility Act impose à une liste de services grand public d’être accessibles : commerce en ligne, banque, transport, téléphonie, médias audiovisuels… Un nouveau service doit l’être dès son lancement et les services existants ont jusqu’en 2030 pour se mettre à niveau. Seules les entreprises de moins de 10 salariés et moins de 2 M€ de chiffre d’affaires y échappent. 
-- 
-Les règles techniques évoluent. Le **RGAA** (= la règle du jeu française) s’appuie sur les WCAG, des critères internationaux dont la version 2.2 vient d’être adoptée par la nouvelle norme européenne en septembre 2026. Le **RGAA 5** suivra d’ici la fin de l’année : de nouveaux critères seront donc à vérifier et mettre à jour si besoin.
+- Les règles techniques évoluent. Le **RGAA** (= la règle du jeu française) s’appuie sur les WCAG, des critères internationaux dont la version 2.2 vient d’être adoptée par la nouvelle norme européenne en septembre 2026. Le **RGAA 5** suivra d’ici la fin de l’année : de nouveaux critères seront donc à vérifier et mettre à jour si besoin.
 
 ## Un pour tous et tous pour un !
 
