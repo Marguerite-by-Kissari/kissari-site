@@ -10,7 +10,7 @@ categories:
   - "interviews"
 image: "Acessibilite_interview.png"
 draft: false
-next_teaser: "L'accessibilité en formation, bien plus qu'une norme !"
+next_article: "/blog/l-accessibilite-en-formation-bien-plus-qu-une-norme"
 ---
 
 La production d’un dispositif de formation, c’est un peu comme la construction d’une maison : chaque métier pose sa pierre sur celle du précédent. Stéphanie, notre cheffe de projet et référente accessibilité, voit passer chaque pierre (Numérobis, l’architecte dans Astérix et Cléopâtre, ça vous parle ?). Du coup, elle sait mieux que personne ce que ça change d’y penser dès le départ. Car lorsque l’accessibilité est posée dès les fondations, tout s’assemble comme il faut. Dans cette interview, elle nous raconte comment on bâtit du solide, pour qu’un dispositif soit accessible à toutes et tous.
