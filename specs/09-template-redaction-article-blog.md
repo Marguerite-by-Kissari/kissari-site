@@ -18,7 +18,7 @@ Un article KISSARI est rédigé comme un parcours éditorial structuré :
 4. éventuellement un encadré rose de citation ;
 5. éventuellement un encadré jaune pour une liste numérotée ;
 6. éventuellement un encadré noir de conclusion ;
-7. un bandeau automatique « A LIRE AUSSI » vers l’article suivant, ou un teaser éditorial non cliquable si aucun article suivant n’est encore publié.
+7. un bandeau automatique « À LIRE AUSSI » vers l’article suivant, ou un teaser éditorial non cliquable si aucun article suivant n’est encore publié.
 
 Le template Hugo prend en charge automatiquement :
 
@@ -27,7 +27,7 @@ Le template Hugo prend en charge automatiquement :
 - la catégorie ;
 - l’image principale ;
 - la navigation vers l’article suivant ;
-- le bandeau « A LIRE AUSSI » ;
+- le bandeau « À LIRE AUSSI » ;
 - les dimensions et espacements généraux.
 
 La rédaction doit donc fournir uniquement les métadonnées et le contenu éditorial structurés ci-dessous.
@@ -169,7 +169,7 @@ Le corps de l’article ne doit pas contenir :
 - le bandeau d’ouverture ;
 - le nom de l’auteur répété sous la frise ;
 - le chapeau répété sous la frise ;
-- le bandeau « A LIRE AUSSI » ;
+- le bandeau « À LIRE AUSSI » ;
 - une navigation manuelle précédent/suivant ;
 - des libellés techniques comme « Encadré jaune » ou « Encadré noir » ;
 - du Lorem ipsum ;
@@ -324,7 +324,7 @@ Rendu attendu :
 - le renvoi et le marqueur visuel de la note s’affichent comme `*` via CSS, tout en conservant les liens sémantiques de renvoi et de retour ;
 - une note ne doit pas être simulée avec un astérisque littéral dans le texte de la citation.
 
-## 9. Bandeau « A LIRE AUSSI »
+## 9. Bandeau « À LIRE AUSSI »
 
 Ne pas rédiger ce bandeau dans le Markdown.
 
@@ -341,7 +341,7 @@ Règles de rendu :
 - fond bleu ;
 - largeur maximale : 1920 px ;
 - hauteur indicative : 500 px ;
-- libellé `A LIRE AUSSI` ou `ARTICLES SUIVANT :` en Poppins majuscules, 24 px, noir ;
+- libellé `À LIRE AUSSI` en Poppins majuscules, 24 px, noir ;
 - libellé aligné à 74 px du bord gauche ;
 - titre aligné à 148 px du bord gauche ;
 - titre visuel hors hiérarchie, Poppins bold, 88 px, noir ;
@@ -484,7 +484,7 @@ Ces règles sont obligatoires pour toute nouvelle page article et toute modifica
 
 - un seul `<h1>` par page : le titre de l’article ;
 - les sections éditoriales utilisent les `<h2>` ;
-- le bandeau final « A LIRE AUSSI » utilise un élément visuel non hiérarchique, pas un second `<h1>` ;
+- le bandeau final « À LIRE AUSSI » utilise un élément visuel non hiérarchique, pas un second `<h1>` ;
 - les titres visuels des encadrés utilisent un paragraphe stylé, pas un `<h1>`, `<h2>` ou `<h3>` ;
 - l’ordre des titres ne doit pas être sauté.
 
@@ -508,7 +508,7 @@ Ces règles sont obligatoires pour toute nouvelle page article et toute modifica
 Le DOM doit suivre l’ordre visuel et éditorial :
 
 ```text
-menu → bandeau article → frise → introduction → contenu → encadrés → A LIRE AUSSI → pied de page
+menu → bandeau article → frise → introduction → contenu → encadrés → À LIRE AUSSI → pied de page
 ```
 
 Cette séquence est sanctuarisée pour toutes les pages article.
@@ -527,7 +527,7 @@ Vérifier systématiquement :
 - hiérarchie H1/H2 cohérente ;
 - encadrés hors hiérarchie de titres ;
 - `alt=""` sur les images décoratives ;
-- lien « A LIRE AUSSI » correct ;
+- lien « À LIRE AUSSI » correct ;
 - navigation complète au clavier ;
 - focus visible ;
 - absence de débordement à 320 px ;
