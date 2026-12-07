@@ -1,7 +1,7 @@
 ---
 title: "L’accessibilité : indispensable pour certains, bénéfique pour tous"
 slug: "l-accessibilite-indispensable-pour-certains-benefique-pour-tous"
-description: "Et si les besoins spécifiques de certains apprenants nous invitaient à repenser nos façons de concevoir pour mieux transmettre."
+description: "Et si les besoins spécifiques de certains apprenants nous invitaient à repenser nos façons de concevoir pour mieux transmettre ?"
 author: "KISSARI"
 creation_date: "2026-12-03"
 date: "2026-12-03"
@@ -22,7 +22,7 @@ En réduisant les difficultés périphériques à l’apprentissage, nous lui pe
 
 ## Tous pour un, un pour tous !
 
-**Des besoins singuliers, des bénéfices pluriels (liste non-exhaustive)**
+**Des besoins singuliers, des bénéfices pluriels (liste non exhaustive)**
 
 **Cécité**
 
@@ -38,12 +38,12 @@ En réduisant les difficultés périphériques à l’apprentissage, nous lui pe
 - **Difficultés d’apprentissage** : lire/repérer les informations.
 
 - **Bénéfices pour tous** : améliorer le confort de lecture et réduire la fatigue visuelle.
-- **Réponses en matière d’accessibilité** : contrasts renforcés, textes agrandissables.
+- **Réponses en matière d’accessibilité** : contrastes renforcés, textes agrandissables.
 
 {{< callout color="yellow" title="Daltonisme" label="Liste" >}}
-1. **Difficultés d’apprentissage** : interpréter les codes couleurs.
+1. **Difficultés d’apprentissage** : interpréter les codes couleur.
 
-2. **Réponses en matière d’accessibilité** : compléter les couleurs par des textes, voire des symboles (les deux mon capitaine).
+2. **Réponses en matière d’accessibilité** : compléter les couleurs par des textes, voire des symboles (les deux, mon capitaine).
 3. **Bénéfices pour tous** : faciliter le repérage et limiter les ambiguïtés.
 
 {{< /callout >}}
@@ -55,7 +55,7 @@ En réduisant les difficultés périphériques à l’apprentissage, nous lui pe
 - **Réponses en matière d’accessibilité** : sous-titrage, transcription, consignes écrites.
 - **Bénéfices pour tous** : apprendre dans des  environnements bruyants et en mobilité, faciliter la compréhension.
 
-**Difficulté de mobilité, préhension et tremblements (ex : dyspraxie)**
+**Difficultés de mobilité et de préhension, et tremblements (ex. : dyspraxie)**
 
 - **Difficultés d’apprentissage** : manipuler, cliquer, écrire, coordonner ses gestes.
 - **Réponses en matière d’accessibilité** : naviguer au clavier, élargir les zones cliquables.
@@ -77,13 +77,13 @@ En réduisant les difficultés périphériques à l’apprentissage, nous lui pe
 
 S'il fallait ne retenir que trois principes, ce serait ceux-là :
 
-- **Diversifier l’accés au savoir** : multiplier les possibilités d’accéder à l’information et d’interagir. **#Compréhension, #Mémorisation, #Attention**
+- **Diversifier l’accès au savoir** : multiplier les possibilités d’accéder à l’information et d’interagir. **#Compréhension, #Mémorisation, #Attention**
 - **Donner toute sa place à l’essentiel** : hiérarchiser, structurer et éliminer le superflu.
 **#Compréhension, #Mémorisation, #Attention, #Confort**
 - **Réserver l’effort à ce qui fait apprendre** : mobiliser l’énergie de l’apprenant pour apprendre plutôt que pour accéder aux savoirs. **#Compréhension, #Mémorisation, #Attention, #Confort, #Engagement**
 
 **Ces trois principes** font d'ailleurs naturellement le lien entre **accessibilité, sobriété cognitive et écoconception**.
-Des démarches aux finalités distinctes, mais qui partagent une même invitation à **mieux concevoir** : questionner l’utilité de chaque contenu, de chaque interaction et de chaque ressource.
+Ces démarches ont des finalités distinctes, mais partagent une même invitation à **mieux concevoir** : questionner l’utilité de chaque contenu, de chaque interaction et de chaque ressource.
 
 
 {{< callout color="pink" title="Moins d’obstacles, moins de superflu, plus de ressources pour apprendre." label="Citation" >}}
@@ -97,7 +97,7 @@ Des démarches aux finalités distinctes, mais qui partagent une même invitatio
 {{< callout color="black" title="" label="Message clé" >}}
 
 
-- **CUA** et son équivalent anglophone l’UDL (la conception universelle de l’apprentissage) : une approche pédagogique qui prend en compte, dès la conception d’une formation, la diversité des apprenants en proposant différentes façons d’accéder aux savoirs, de s’engager et de démontrer ses acquis.
+- La **CUA** (conception universelle de l’apprentissage), ou UDL en anglais : une approche pédagogique qui prend en compte, dès la conception d’une formation, la diversité des apprenants en proposant différentes façons d’accéder aux savoirs, de s’engager et de démontrer ses acquis.
 {{< /callout >}}
 
 
