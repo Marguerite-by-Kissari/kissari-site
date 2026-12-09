@@ -10,7 +10,7 @@ categories:
   - "actus"
 image: "Bandeaux_articles-5-.png"
 draft: false
-next_teaser: "KISSARI officiellement lancée, quelle entrée en matière(s) !"
+next_article: "/blog/kissari-officiellement-lancee-quelle-entree-en-matiere-s"
 ---
 
 Mutualiser vos formations ? Avec Zihive©, c’est maintenant possible ! 
