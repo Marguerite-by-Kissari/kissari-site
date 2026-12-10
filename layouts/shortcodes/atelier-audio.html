@@ -1,0 +1,27 @@
+{{- $src := .Get "src" | default "" -}}
+{{- $cover := .Get "cover" | default "" -}}
+{{- $alt := .Get "alt" | default "" -}}
+{{- $title := .Get "title" | default "" -}}
+{{- if or (not (findRE `(?i)^[a-z0-9][a-z0-9._-]*\.(wav|mp3|m4a|ogg|opus)$` $src)) (findRE `\.\.` $src) -}}
+  {{- errorf "atelier-audio : nom de fichier audio invalide à %s" .Position -}}
+{{- end -}}
+{{- if or (not (findRE `(?i)^[a-z0-9][a-z0-9._-]*\.(png|jpe?g|webp|gif|avif)$` $cover)) (findRE `\.\.` $cover) -}}
+  {{- errorf "atelier-audio : nom de couverture invalide à %s" .Position -}}
+{{- end -}}
+{{- if or (not (strings.TrimSpace $title)) (not (strings.TrimSpace $alt)) -}}
+  {{- errorf "atelier-audio : titre et description de couverture requis à %s" .Position -}}
+{{- end -}}
+{{- $audio := .Page.Resources.Get $src -}}
+{{- $image := .Page.Resources.Get $cover -}}
+{{- if not $audio -}}{{- errorf "atelier-audio : audio introuvable à %s" .Position -}}{{- end -}}
+{{- if not $image -}}{{- errorf "atelier-audio : couverture introuvable à %s" .Position -}}{{- end -}}
+{{- if and $audio $image -}}
+  {{- if not (.Page.Store.Get "atelier-audio-style") -}}
+    {{- .Page.Store.Set "atelier-audio-style" true -}}
+    {{- with resources.Get "css/atelier-audio.css" -}}<style>{{ .Content | safeCSS }}</style>{{- else -}}{{- errorf "Feuille de style atelier-audio absente" -}}{{- end -}}
+  {{- end -}}
+<figure class="atelier-audio">
+  <img class="atelier-audio__cover" src="{{ $image.RelPermalink }}" alt="{{ $alt }}" loading="lazy">
+  <audio controls preload="none" src="{{ $audio.RelPermalink }}" aria-label="{{ $title }}">Votre navigateur ne prend pas en charge la lecture audio.</audio>
+</figure>
+{{- end -}}
