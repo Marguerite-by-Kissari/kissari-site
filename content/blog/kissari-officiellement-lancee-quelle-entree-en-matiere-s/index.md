@@ -1,7 +1,7 @@
 ---
 title: "KISSARI officiellement lancée, quelle entrée en matière(s) !"
 slug: "kissari-officiellement-lancee-quelle-entree-en-matiere-s"
-description: "Parce qu'une naissance ça se fête, nous avons trinqué, dégusté, chanté, papopté..."
+description: "Parce qu'une naissance ça se fête, nous avons trinqué, dégusté, chanté, papoté..."
 author: "KISSARI"
 creation_date: "2026-12-09"
 date: "2026-12-09"
