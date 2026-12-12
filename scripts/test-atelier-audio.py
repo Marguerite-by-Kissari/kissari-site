@@ -45,6 +45,19 @@ class AudioBuildTests(unittest.TestCase):
   self.assertEqual(audio[0].get('aria-label'),'Entretien &amp; test');self.assertTrue(audio[0]['src'].endswith('/blog/qa-audio/sound.wav'))
   images=[a for tag,a in parser.tags if tag=='img' and a.get('class')=='atelier-audio__cover'];self.assertEqual(len(images),1);self.assertEqual(images[0]['alt'],'Pochette &amp; test')
   self.assertTrue((out/'blog/qa-audio/sound.wav').is_file());self.assertTrue((out/'blog/qa-audio/cover.png').is_file())
+ def test_audio_without_cover_is_playable(self):
+  p,out=self.run_build('{{< atelier-audio src="sound.wav" title="Entretien" >}}')
+  self.assertEqual(p.returncode,0,p.stdout+p.stderr)
+  parser=Tags();parser.feed((out/'blog/qa-audio/index.html').read_text())
+  audio=[a for tag,a in parser.tags if tag=='audio'];self.assertEqual(len(audio),1)
+  self.assertEqual(audio[0]['aria-label'],'Entretien');self.assertIn('controls',audio[0])
+  self.assertEqual([a for tag,a in parser.tags if tag=='img' and a.get('class')=='atelier-audio__cover'],[])
+ def test_cover_without_description(self):
+  p,out=self.run_build('{{< atelier-audio src="sound.wav" cover="cover.png" title="Entretien" >}}')
+  self.assertEqual(p.returncode,0,p.stdout+p.stderr)
+  parser=Tags();parser.feed((out/'blog/qa-audio/index.html').read_text())
+  images=[a for tag,a in parser.tags if tag=='img' and a.get('class')=='atelier-audio__cover']
+  self.assertEqual(len(images),1);self.assertEqual(images[0]['alt'],'')
  def test_rejects_external_url_and_missing_files(self):
   for src,cover,title in [('https://evil.invalid/x.wav','cover.png','Test'),('../sound.wav','cover.png','Test'),('missing.wav','cover.png','Test'),('sound.wav','missing.png','Test'),('sound.wav','cover.png','')]:
    with self.subTest(src=src,cover=cover,title=title):
