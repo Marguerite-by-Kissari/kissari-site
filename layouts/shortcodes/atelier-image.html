@@ -1,0 +1,21 @@
+{{- $src := .Get "src" | default "" -}}
+{{- $alt := .Get "alt" | default "" -}}
+{{- $caption := .Get "caption" | default "" -}}
+{{- if or (not (findRE `(?i)^[a-z0-9][a-z0-9._-]*\.(png|jpe?g|webp|gif|avif)$` $src)) (findRE `\.\.` $src) -}}
+  {{- errorf "atelier-image : nom d’image invalide à %s" .Position -}}
+{{- end -}}
+{{- if not (strings.TrimSpace $alt) -}}
+  {{- errorf "atelier-image : texte alternatif requis à %s" .Position -}}
+{{- end -}}
+{{- $image := .Page.Resources.Get $src -}}
+{{- if not $image -}}{{- errorf "atelier-image : image introuvable à %s" .Position -}}{{- end -}}
+{{- if $image -}}
+  {{- if not (.Page.Store.Get "atelier-image-style") -}}
+    {{- .Page.Store.Set "atelier-image-style" true -}}
+    {{- with resources.Get "css/atelier-image.css" -}}<style>{{ .Content | safeCSS }}</style>{{- else -}}{{- errorf "Feuille de style atelier-image absente" -}}{{- end -}}
+  {{- end -}}
+<figure class="atelier-image">
+  <img class="atelier-image__image" src="{{ $image.RelPermalink }}" alt="{{ $alt }}" loading="lazy">
+  {{- with $caption }}<figcaption>{{ . }}</figcaption>{{ end }}
+</figure>
+{{- end -}}
