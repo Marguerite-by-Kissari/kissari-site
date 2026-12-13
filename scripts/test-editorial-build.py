@@ -45,5 +45,6 @@ page=(out/'blog/qa-vimeo/index.html').read_text()
 assert 'player.vimeo.com/video/12345678' in page and 'autoplay=0' in page and 'vimeo-sr-only' in page and '148px' in page, 'Vimeo shortcode or styles missing'
 print('PASS fixture Vimeo explicite et feuille de style')
 subprocess.run(['python3',str(root/'scripts/test-atelier-audio.py')],check=True)
+subprocess.run(['python3',str(root/'scripts/test-atelier-image.py')],check=True)
 subprocess.run(['python3',str(root/'scripts/test-unlisted-build.py')],check=True)
 print('QA artifacts:',work)
