@@ -10,7 +10,7 @@ categories:
   - "interviews"
 image: "magnific_portrait-hipster-gardener-with-tool-garden-107420-44885_Lwf5jVYswO.png"
 draft: false
-next_teaser: "L’écoconception, le choix qui fait 3 fois écho !"
+next_article: "/blog/l-ecoconception-en-formation-le-choix-qui-fait-3-fois-echo"
 ---
 
 ECOLEARNING et ETHIC'IA, deux labels pour que la formation entre de plain-pied dans nos stratégies RSE…
